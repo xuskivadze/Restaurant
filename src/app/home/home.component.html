@@ -1,0 +1,71 @@
+<h1> Categories </h1>
+
+<section class="categor">
+    <p class="pi" [class.archeuli]="categori == 0" (click)="allproduct()"  > All  </p>
+    @for (item of gamotana; track $index) {
+        
+        <p  class="pi" [class.archeuli]="categori == item.id" (click)="filtercategori(item)" >{{item.name}}</p>
+    }
+</section>
+
+<div class="main">
+
+  <div class="left">
+
+    <div class="left_div">
+        <label>Spiciness: {{ spiciness == 0 ? 'Not Chosen'  :  spiciness }}</label>
+        <input type="range" class="range" [(ngModel)]="spiciness"  min="0" max="4">
+    </div>
+
+    <div class="left_div-1">
+        <input type="checkbox" [(ngModel)]="noNuts" >
+        <label>No Nuts</label >
+    </div>
+    <div class="left_div-2">
+        <input type="checkbox" [(ngModel)]="vegeterian" >
+        <label>Vegeterian only</label>
+    </div>
+<div class="filtbtm">
+    <button class="btm" (click)="resetFilters()" >RESET </button>
+
+    <button class="btm" (click)="appFilter()" >APPLY FILTER</button>
+</div>
+   </div>
+
+  
+  
+<section class="produc" >
+    <div *ngIf="cartMessage" class="cart-alert">
+        {{ cartMessage }}
+      </div>
+        
+    @for (item of prod; track $index) {
+        <div class="produc_div">
+            <img [src]="item.image">
+            <p class="h4" >{{item.name}}</p>
+            <p> Spiciness: {{item.spiciness}}</p>
+            <div class="nuveg">
+
+                <p [style.color]="item.nuts ? 'green' : 'red' " > {{item.nuts ? 'nuts ✓ ' : 'nuts ✖'}}  </p> 
+            
+
+                  <p [style.color]="item.vegeterian ? 'green' : 'red' " > {{item.vegeterian ? 'vegeterien ✓ ' : 'vegeterien ✖ '}}  </p>
+                 
+                  
+            </div>
+            
+              
+            <div class="produc_div-2">
+                <p class="h3"> {{item.price}} $ </p>
+                <button (click)="addtoCart(item) "> Add to cart</button>
+            </div>
+            
+        </div>
+        
+    }
+    
+    
+</section>
+
+  
+</div>

@@ -1,0 +1,22 @@
+.futer{
+    background-color: rgb(227, 41, 41);
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+    
+}
+.futer p{
+    color: white;
+    font-size: large;
+}
+
+@media (max-width: 700px) {
+    .futer p{
+        font-size: 15px;
+    }
+    
+    
+}
+

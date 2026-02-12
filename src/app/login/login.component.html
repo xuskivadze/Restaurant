@@ -1,0 +1,13 @@
+<section>
+<form [formGroup]="loginFormInfo" (ngSubmit)="login()">
+    <div class="area">
+      <label for="">email </label>
+      <input type="email" formControlName="email">
+    </div>
+    <div class="area">
+      <label for="">password</label>
+      <input type="password" formControlName="password">
+    </div>
+    <button class="bt" type="submit">Register</button>
+  </form>
+</section>

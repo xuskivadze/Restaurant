@@ -1,0 +1,132 @@
+
+  img{
+    cursor: pointer;
+  }
+  
+  .nav-links li a{
+    color: white;
+    text-decoration: none; 
+    font-size: larger;   
+    position: relative;
+    transition: 0.7s;
+  }
+  .dropdown button:hover{
+    color: rgb(9, 221, 9);
+  }
+  .nav-links li a:hover{
+    color: rgb(9, 221, 9);
+    transition: 0.5s;
+
+  }
+  
+  
+ 
+  a::after{
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: 0px;
+    left: 0px;
+    background-color:  rgb(9, 221, 9) ;
+
+  }
+
+  .nav-links li a:hover::after {
+    width: 100%;
+    transition: 0.5s;
+
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+
+    padding: 10px 35px;
+    background-color:#2e2a2a;
+    position: fixed;
+    max-width: 1300px;
+    width: 100%;
+    top: 0px;
+  }
+  
+  .logo {
+    font-size: 20px;
+    font-weight: bold;
+  }
+  
+  .menu-icon {
+    font-size: 27px;
+    cursor: pointer;
+    display: none;
+  }
+  
+  .nav-links {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    padding-right: 70px;
+    font-family: monospace;
+    font-size: 18px;
+  }
+  
+  .nav-links li a {
+    color: white;
+    text-decoration: none;
+  }
+  
+  .dropdown-menu{
+    background-color:#5C636A;
+    margin-right: 20px;
+    padding-left: 10px;
+  }
+  .dropdown-menu li{
+    font-size: 14px;
+    display: flex;
+    padding: 5px;
+  }
+   
+  
+  /* Responsive styles */
+  @media (max-width: 768px) {
+    .menu-icon {
+      display: block;
+
+    }
+    
+  
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      background-color:#2e2a2a;
+      position: absolute;
+      top: 55px;
+      right: 0;
+      width: 70%;
+      padding: 10px;
+      height: 100vh;
+      opacity: 0.9;
+      padding-bottom: 250px ;
+     
+    }
+    
+    .nav-links.active {
+      display: flex;
+    }
+    img{
+      width: 100px;
+
+    }
+  }
+  
+
+
+  
+  
